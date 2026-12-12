@@ -2,11 +2,20 @@
 
 Book photographers for events. Customers browse portfolios, compare packages, pick a free date and track bookings and payments. Photographers manage requests, availability, packages, portfolio photos and earnings. Admins manage accounts, bookings, payments, categories, reports and moderation.
 
+**Links:** [Live deployment](https://lensbook-swart.vercel.app) · [GitHub repository](https://github.com/chetan-nikum/Lensbook)
+
 **Stack:** Next.js 15 (App Router) · React 19 · JavaScript · Supabase (PostgreSQL, Auth, Storage, Realtime) · plain CSS. The only new dependencies are `@supabase/supabase-js` and `@supabase/ssr`.
 
 ---
 
 ## 1. Quick start
+
+Clone the repository:
+
+```bash
+git clone https://github.com/chetan-nikum/Lensbook.git
+cd Lensbook
+```
 
 ```bash
 npm install
@@ -82,9 +91,14 @@ Creates `demo.customer@lensbook.test` / `DemoCustomer#2026` and `demo.photograph
 
 ## 4. Deploying to Vercel
 
-1. Push the project to GitHub and import it in Vercel (framework: Next.js, defaults are fine).
-2. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL` (your Vercel/custom domain, e.g. `https://lensbook.vercel.app`). **Do not** add the service-role key.
-3. Deploy, then add `https://<domain>/auth/callback` to Supabase *Redirect URLs* and set *Site URL* to the domain.
+The project is deployed at [lensbook-swart.vercel.app](https://lensbook-swart.vercel.app).
+
+To create or update the deployment:
+
+1. Push changes to the [`main`](https://github.com/chetan-nikum/Lensbook/tree/main) branch or import [Lensbook](https://github.com/chetan-nikum/Lensbook) in Vercel.
+2. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL=https://lensbook-swart.vercel.app`.
+3. Deploy, then add `https://lensbook-swart.vercel.app/auth/callback` to Supabase **Redirect URLs** and set **Site URL** to `https://lensbook-swart.vercel.app`.
+4. **Do not** add `SUPABASE_SERVICE_ROLE_KEY` to Vercel. Service-role credentials are used only by the local provisioning scripts.
 
 ## 5. What is where
 
